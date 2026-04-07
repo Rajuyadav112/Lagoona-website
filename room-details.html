@@ -67,9 +67,32 @@
         </div>
     </nav>
     <!-- Room Spectacular Header -->
-    <section class="hero-section position-relative d-flex align-items-end pb-5" style="min-height: 80vh; background: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/delluu-scaled.jpg') center/cover no-repeat; z-index: 1;">
+    <section class="hero-section position-relative d-flex align-items-end pb-5 overflow-hidden bg-dark" style="min-height: 80vh;">
+        <!-- Crossfade Backgrounds -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/delluu-scaled.jpg'); animation-delay: 0s;"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0063.jpg'); animation-delay: 4s;"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg'); animation-delay: 8s;"></div>
+        
+        <!-- Protective Overlay Removed as per request -->
+
+        <style>
+            .bg-crossfade {
+                background-size: cover;
+                background-position: center;
+                z-index: 0;
+                opacity: 0;
+                animation: bgFade 12s infinite ease-in-out;
+            }
+            @keyframes bgFade {
+                0% { opacity: 0; transform: scale(1); }
+                10% { opacity: 1; transform: scale(1.02); }
+                33.33% { opacity: 1; transform: scale(1.05); }
+                43.33% { opacity: 0; transform: scale(1.06); }
+                100% { opacity: 0; transform: scale(1); }
+            }
+        </style>
         <!-- Gradient Overlay Removed as per request -->
-        <div class="container position-relative text-left text-white px-md-5" style="z-index: 2; text-shadow: 2px 4px 15px rgba(0,0,0,0.9), -1px -1px 5px rgba(0,0,0,0.6);">
+        <div class="container position-relative text-left text-white px-md-5" style="z-index: 2 !important; text-shadow: 2px 4px 15px rgba(0,0,0,0.9), -1px -1px 5px rgba(0,0,0,0.6);">
             <h5 class="text-gold mb-3 text-uppercase letter-spacing-1" data-aos="fade-up" style="background: rgba(0,0,0,0.4); display: inline-block; padding: 4px 8px; border-radius: 4px;">Lonavala's Premier Stay</h5>
             <h1 class="display-2 font-playfair fw-bold text-white mb-4" data-aos="fade-up" data-aos-delay="100">The Deluxe Room</h1>
             <div class="d-flex flex-wrap align-items-center gap-4 text-white" data-aos="fade-up" data-aos-delay="200">

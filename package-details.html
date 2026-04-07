@@ -66,9 +66,33 @@
             </div>
         </div>
     </nav>
-    <!-- Package Spectacular Header -->
-    <section class="hero-section position-relative d-flex align-items-end pb-5" style="min-height: 80vh; background: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0004.jpg') center/cover no-repeat; z-index: 1;">
-        <!-- Gradient Overlay Removed as per request -->
+    <!-- Package Spectacular Header with Crossfade -->
+    <section class="hero-section position-relative d-flex align-items-end pb-5 overflow-hidden bg-dark" style="min-height: 80vh;">
+        <!-- Crossfade Backgrounds -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0004.jpg'); animation-delay: 0s;"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/manmade_2_850x450-1.jpeg'); animation-delay: 4s;"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg'); animation-delay: 8s;"></div>
+        
+        <!-- Protective Overlay Removed as per request -->
+
+        <style>
+            .bg-crossfade {
+                background-size: cover;
+                background-position: center;
+                z-index: 0;
+                opacity: 0;
+                animation: bgFade 12s infinite ease-in-out;
+            }
+            @keyframes bgFade {
+                0% { opacity: 0; transform: scale(1); }
+                10% { opacity: 1; transform: scale(1.02); }
+                33.33% { opacity: 1; transform: scale(1.05); }
+                43.33% { opacity: 0; transform: scale(1.06); }
+                100% { opacity: 0; transform: scale(1); }
+            }
+        </style>
+        
+        <!-- Content -->
         <div class="container position-relative text-left text-white px-md-5" style="z-index: 2; text-shadow: 2px 4px 15px rgba(0,0,0,0.9), -1px -1px 5px rgba(0,0,0,0.6);">
             <span class="badge rounded-pill border border-gold text-gold py-2 px-3 mb-4" data-aos="fade-in" style="background: rgba(0,0,0,0.4);">Limited Time Exclusive</span>
             <h1 class="display-2 font-playfair fw-bold mb-4 text-white" data-aos="fade-up" data-aos-delay="100">Book 3 Nights,<br>Pay for Only 2.</h1>

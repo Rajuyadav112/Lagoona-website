@@ -67,9 +67,33 @@
         </div>
     </nav>
 
-    <!-- Page Header -->
-    <header class="page-header position-relative d-flex align-items-center justify-content-center" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/delluu-scaled.jpg'); background-size: cover; background-position: center; min-height: 50vh;">
-        <div class="container text-center position-relative z-1" data-aos="zoom-in" data-aos-duration="1200">
+    <!-- Page Header with Crossfade -->
+    <header class="page-header position-relative d-flex align-items-center justify-content-center overflow-hidden bg-dark" style="min-height: 50vh;">
+        <!-- Crossfade Backgrounds -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/delluu-scaled.jpg'); animation-delay: 0s;"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/manmade_2_850x450-1.jpeg'); animation-delay: 4s;"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-crossfade" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2025/06/home_slider_03.jpg'); animation-delay: 8s;"></div>
+        
+        <!-- Protective Overlay Removed as per request -->
+
+        <style>
+            .bg-crossfade {
+                background-size: cover;
+                background-position: center;
+                z-index: 0;
+                opacity: 0;
+                animation: bgFade 12s infinite ease-in-out;
+            }
+            @keyframes bgFade {
+                0% { opacity: 0; transform: scale(1); }
+                10% { opacity: 1; transform: scale(1.02); }
+                33.33% { opacity: 1; transform: scale(1.05); }
+                43.33% { opacity: 0; transform: scale(1.06); }
+                100% { opacity: 0; transform: scale(1); }
+            }
+        </style>
+        
+        <div class="container text-center position-relative z-1" data-aos="zoom-in" data-aos-duration="1200" style="z-index: 2 !important;">
             <h1 class="text-white display-3 fw-bold mb-3 font-playfair letter-spacing-1" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">Exclusive Packages</h1>
             <p class="text-white lead fw-semibold" style="text-shadow: 1px 1px 5px rgba(0,0,0,0.8);">Curated experiences designed for unforgettable memories in Lonavala</p>
         </div>

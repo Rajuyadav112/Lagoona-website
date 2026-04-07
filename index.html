@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lagoona Resort | India's First Eco-Friendly Resort</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.min.css">
+</head>
+
+<body id="top"> <!-- Prevent scroll until preloader hides -->
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- Luxury Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader-logo mb-4 position-relative d-flex justify-content-center align-items-center">
+            <div class="loader-ring"></div>
+            <div class="loader-ring loader-ring-inner"></div>
+            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/logo.png" alt="Lagoona Resort Logo" height="80">
+        </div>
+        <p class="mt-3 text-gold text-uppercase letter-spacing-1 small fw-bold" style="animation: pulseLogo 2s infinite alternate;">Preparing Paradise</p>
+    </div>
+
+    <!-- Live Weather Widget -->
+    <div id="weather-widget" class="position-fixed bottom-0 start-0 m-4 p-3 rounded-4 shadow-lg d-flex align-items-center" style="background: rgba(5, 42, 31, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 1000; border: 1px solid rgba(212, 175, 55, 0.2); transform: translateY(150%); opacity: 0; transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <i id="weather-icon" class="fa-solid fa-cloud-sun fs-2 text-gold me-3"></i>
+        <div class="me-4">
+            <p class="mb-0 text-white small fw-bold letter-spacing-1 text-uppercase" style="font-size: 0.7rem;">Lonavala LIVE</p>
+            <h4 id="weather-temp" class="mb-0 text-gold font-playfair fw-bold">--°C</h4>
+        </div>
+        <button onclick="document.getElementById('weather-widget').remove();" class="btn btn-sm btn-link text-white-50 position-absolute top-0 end-0 text-decoration-none shadow-none" style="padding: 2px 8px; font-size: 0.8rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom border-light" style="background-color: var(--secondary-color); top: -1px; z-index: 1030;">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">
+                <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/logo.png"
+                    alt="Lagoona Resort Logo" height="50">
+            </a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rooms">Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dining">Dining</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">Weddings & Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#amenities">Facilities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#explore">Discover Lonavala</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="packages.html">Packages</a>
+                    </li>
+                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0 d-flex align-items-center">
+                        <a href="#" target="_blank"
+                            class="btn btn-gold rounded-pill fw-bold shadow-sm" style="padding: 10px 24px !important; font-size: 0.9rem;">Book Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Video Banner -->
+    <section id="home" class="hero-section position-relative w-100" style="height: calc(100vh - 77px); min-height: 600px; overflow: hidden; max-width: 100%;">
+        <video autoplay loop muted playsinline class="position-absolute w-100 h-100" style="object-fit: cover; top: 0; left: 0; z-index: 1; filter: brightness(1.1) contrast(1.1) saturate(1.2); max-width: 100%;">
+            <!-- Place a video named 'video.mp4' in this same folder to play it -->
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <!-- Ambient Audio Toggle -->
+        <button id="audio-toggle" class="btn btn-gold rounded-circle shadow-lg position-absolute d-flex justify-content-center align-items-center" style="bottom: 30px; right: 30px; width: 50px; height: 50px; z-index: 10; transform: translateY(150%); opacity: 0; transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <i class="fa-solid fa-volume-xmark fs-5" id="audio-icon"></i>
+        </button>
+        <audio id="ambient-audio" loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=birds-singing-calm-river-nature-ambient-sound-80313.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Animated Text Overlay -->
+        <div class="video-animated-text position-absolute w-100 h-100 d-flex justify-content-center align-items-center text-center px-3" style="top: 0; left: 0; z-index: 3; pointer-events: none;">
+            <h1 class="display-4 fw-bold text-white font-playfair shadow-sm staggered-text" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); max-width: 900px;">
+                <span>Where</span>
+                <span>nature's</span>
+                <span>majesty</span>
+                <span>meets</span>
+                <br>
+                <span>unparalleled</span>
+                <span>luxury.</span>
+            </h1>
+        </div>
+
+        <style>
+
+            .staggered-text span {
+                opacity: 0;
+                display: inline-block;
+                /* Each word completes its entire lifecycle in 8 seconds */
+                animation: typeAndVanish 8s forwards;
+                margin: 0 5px;
+            }
+
+            /* Staggering the animation delays so words snap in one by one and vanish one by one */
+            .staggered-text span:nth-child(1) { animation-delay: 0.5s; }
+            .staggered-text span:nth-child(2) { animation-delay: 1.0s; }
+            .staggered-text span:nth-child(3) { animation-delay: 1.5s; }
+            .staggered-text span:nth-child(4) { animation-delay: 2.0s; }
+            .staggered-text span:nth-child(5) { animation-delay: 2.5s; } 
+            .staggered-text span:nth-child(6) { animation-delay: 3.0s; }
+            .staggered-text span:nth-child(7) { animation-delay: 3.5s; } /* Last word starts appearing at 3.5s */
+
+            /* 
+               8-second animation per word.
+               0.0s - 0.4s (0% - 5%): Word types in sharply.
+               0.4s - 6.4s (5% - 80%): Word holds completely still (6 seconds total).
+               6.4s - 6.8s (80% - 85%): Word vanishes smoothly.
+               6.8s - 8.0s (85% - 100%): Word remains vanished.
+               
+               Math check:
+               Word 1 starts appearing at 0.5s, finishes appearing at 0.9s.
+               Word 7 starts appearing at 3.5s, finishes appearing at 3.9s.
+               Sentence holds until Word 1 starts to vanish.
+               Word 1 starts vanishing at its 80% mark: 0.5s delay + 6.4s = 6.9s absolute time.
+               Word 7 starts vanishing at its 80% mark: 3.5s delay + 6.4s = 9.9s absolute time.
+               This means exactly 3.0s holds between the text fully completing (3.9s) and the first word disappearing (6.9s).
+            */
+            @keyframes typeAndVanish {
+                0% { opacity: 0; transform: translateY(10px) scale(0.95); filter: blur(4px); }
+                5% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+                80% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+                85% { opacity: 0; transform: translateY(-5px) scale(0.98); filter: blur(4px); }
+                100% { opacity: 0; }
+            }
+        </style>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding position-relative" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9264-1.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(255, 255, 255, 0.93);"></div>
+        <div class="container position-relative z-1" data-aos="fade-up">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 pe-lg-5">
+                    <h5 class="text-gold mb-3 text-uppercase letter-spacing-1">Our Story</h5>
+                    <h2 class="mb-4 text-eco-dark">A Man-Made Lagoon Paradise</h2>
+                    <p class="mb-4">Experience the perfect harmony of luxury and nature. The Lagoona Resort has 99
+                        luxury designer guest rooms, ensuring every customer loops into a luxurious and comfortable
+                        stay. Our signature man-made lagoon offers a tranquil escape from the bustling world.</p>
+                    <p class="mb-5">Our well-appointed guest rooms are equipped with state-of-the-art amenities, elegant
+                        decor, and exceptional service tailor-made to exceed your expectations in Lonavala.</p>
+                    <a href="#rooms" class="btn btn-outline-gold">Explore Rooms</a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/manmade_2_850x450-1.jpeg"
+                            alt="Resort Lagoon" class="img-fluid rounded shadow-lg">
+                        <div class="position-absolute bottom-0 start-0 bg-gold text-white p-4 rounded shadow"
+                            style="transform: translate(-20px, 20px);">
+                            <h3 class="mb-0 text-white">20+</h3>
+                            <p class="mb-0 small">Years of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Statistics Section -->
+    <section class="py-5 position-relative" style="background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg'); background-size: cover; background-position: center; background-attachment: fixed; color: white;">
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(11, 76, 58, 0.85);"></div> <!-- Dark Eco-Green Overlay -->
+        <div class="container position-relative z-1 py-4">
+            <div class="row g-4 text-center justify-content-center" id="stats-section">
+                
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="p-4 h-100 d-flex flex-column align-items-center justify-content-center" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);">
+                        <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #f9b84c); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
+                            <i class="fa-solid fa-bed fs-2 text-white"></i>
+                        </div>
+                        <h2 class="display-4 fw-bold font-playfair mb-0 counter-number text-white" data-target="68" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">0</h2>
+                        <p class="text-uppercase small letter-spacing-1 mb-0 mt-2" style="color: #f8f9fa; font-weight: 500; letter-spacing: 2px;">Premium Rooms</p>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="p-4 h-100 d-flex flex-column align-items-center justify-content-center" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);">
+                         <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #f9b84c); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
+                            <i class="fa-solid fa-star fs-2 text-white"></i>
+                        </div>
+                        <div class="position-relative d-inline-block">
+                            <h2 class="display-4 fw-bold font-playfair mb-0 counter-number text-white" data-target="25" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">0</h2>
+                            <h2 class="position-absolute font-playfair" style="top: -5px; right: -25px; color: var(--gold); font-size: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">+</h2>
+                        </div>
+                        <p class="text-uppercase small letter-spacing-1 mb-0 mt-2" style="color: #f8f9fa; font-weight: 500; letter-spacing: 2px;">Years of Legacy</p>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="p-4 h-100 d-flex flex-column align-items-center justify-content-center" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);">
+                         <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #f9b84c); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
+                            <i class="fa-solid fa-users fs-2 text-white"></i>
+                        </div>
+                        <div class="position-relative d-inline-block">
+                            <h2 class="display-4 fw-bold font-playfair mb-0 counter-number text-white" data-target="150" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">0</h2>
+                            <h2 class="position-absolute font-playfair" style="top: -5px; right: -25px; color: var(--gold); font-size: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">k</h2>
+                        </div>
+                        <p class="text-uppercase small letter-spacing-1 mb-0 mt-2" style="color: #f8f9fa; font-weight: 500; letter-spacing: 2px;">Happy Guests</p>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="p-4 h-100 d-flex flex-column align-items-center justify-content-center" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);">
+                         <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #f9b84c); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
+                            <i class="fa-solid fa-leaf fs-2 text-white"></i>
+                        </div>
+                        <div class="position-relative d-inline-block">
+                            <h2 class="display-4 fw-bold font-playfair mb-0 counter-number text-white" data-target="100" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">0</h2>
+                            <h2 class="position-absolute font-playfair" style="top: -5px; right: -30px; color: var(--gold); font-size: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">%</h2>
+                        </div>
+                        <p class="text-uppercase small letter-spacing-1 mb-0 mt-2" style="color: #f8f9fa; font-weight: 500; letter-spacing: 2px;">Eco Friendly</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Stay Overview Section (Room Slider) -->
+    <section id="rooms" class="section-padding" style="background-color: #f7f6f1;" data-aos="fade-up" data-aos-delay="100">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="text-center mb-5">
+                <h5 class="text-gold fw-bold mb-2 text-uppercase letter-spacing-1">Stay Overview</h5>
+                <h2 class="display-5 fw-bold text-eco-dark mb-4 font-playfair">Enveloping you in luxury</h2>
+            </div>
+            
+            <div class="room-slider-container position-relative">
+                <div class="d-flex gap-4 overflow-auto pb-4 room-slider" style="scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
+                    
+                    <!-- Room 1 -->
+                    <div class="card border-0 shadow-sm flex-shrink-0" style="width: 380px; scroll-snap-align: start; max-width: 85vw;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/delluu-scaled.jpg" class="card-img-top rounded-0" alt="Deluxe Room" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 bg-white text-center">
+                            <h4 class="card-title text-eco-dark font-playfair mb-2 fw-bold">Deluxe Room</h4>
+                            <p class="text-muted small mb-4">Elegant Space | Premium Amenities | Panoramic Windows</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="room-details.html" class="btn btn-gold text-white px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">View Rates</a>
+                                <a href="room-details.html" class="btn btn-outline-eco px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Room 2 -->
+                    <div class="card border-0 shadow-sm flex-shrink-0" style="width: 380px; scroll-snap-align: start; max-width: 85vw;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0063.jpg" class="card-img-top rounded-0" alt="Super Deluxe Room" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 bg-white text-center">
+                            <h4 class="card-title text-eco-dark font-playfair mb-2 fw-bold">Super Deluxe Room</h4>
+                            <p class="text-muted small mb-4">Spacious Living | Bathtub | Garden & Lagoon Views</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-gold text-white px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">View Rates</a>
+                                <a href="#" class="btn btn-outline-eco px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room 3 -->
+                    <div class="card border-0 shadow-sm flex-shrink-0" style="width: 380px; scroll-snap-align: start; max-width: 85vw;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0051.jpg" class="card-img-top rounded-0" alt="Executive Room" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 bg-white text-center">
+                            <h4 class="card-title text-eco-dark font-playfair mb-2 fw-bold">Executive Room</h4>
+                            <p class="text-muted small mb-4">Dedicated Work Space | Luxe Interiors | Private Balcony</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-gold text-white px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">View Rates</a>
+                                <a href="#" class="btn btn-outline-eco px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Room 4 -->
+                    <div class="card border-0 shadow-sm flex-shrink-0" style="width: 380px; scroll-snap-align: start; max-width: 85vw;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/C-Rooms-14-scaled.jpg" class="card-img-top rounded-0" alt="Executive Suite" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 bg-white text-center">
+                            <h4 class="card-title text-eco-dark font-playfair mb-2 fw-bold">Executive Suite</h4>
+                            <p class="text-muted small mb-4">Exceptional Comfort | Separate Lounge | Jacuzzi Bathtub</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-gold text-white px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">View Rates</a>
+                                <a href="#" class="btn btn-outline-eco px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Room 5 -->
+                    <div class="card border-0 shadow-sm flex-shrink-0" style="width: 380px; scroll-snap-align: start; max-width: 85vw;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/C-Rooms-22-scaled.jpg" class="card-img-top rounded-0" alt="Lagoona Suite" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 bg-white text-center">
+                            <h4 class="card-title text-eco-dark font-playfair mb-2 fw-bold">Lagoona Suite</h4>
+                            <p class="text-muted small mb-4">Signature Suite | Premium View | Expansive Living Area</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-gold text-white px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">View Rates</a>
+                                <a href="#" class="btn btn-outline-eco px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Room 6 -->
+                    <div class="card border-0 shadow-sm flex-shrink-0" style="width: 380px; scroll-snap-align: start; max-width: 85vw;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0025.jpg" class="card-img-top rounded-0" alt="Royal Suite" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 bg-white text-center">
+                            <h4 class="card-title text-eco-dark font-playfair mb-2 fw-bold">Royal Suite</h4>
+                            <p class="text-muted small mb-4">Ultimate Luxury | Master Bedroom | Opulent Decor</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-gold text-white px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">View Rates</a>
+                                <a href="#" class="btn btn-outline-eco px-4 py-2 text-uppercase fw-bold" style="font-size: 0.85rem;">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <style>
+            .room-slider::-webkit-scrollbar { display: none; }
+            .room-slider .card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+            .room-slider .card:hover { transform: translateY(-5px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important; }
+            .btn-outline-eco { color: #0B4C3A; border: 1px solid #0B4C3A; background-color: transparent; }
+            .btn-outline-eco:hover { background-color: #0B4C3A; color: white; }
+        </style>
+    </section>
+
+    <!-- Dining & Culinary Experiences Section -->
+    <section id="dining" class="section-padding" data-aos="fade-up">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Culinary Delights</h5>
+                <h2 class="mb-5 text-eco-dark">Meals That Transcend The Everyday</h2>
+            </div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0095.jpg" alt="The Patio Dining" class="img-fluid rounded shadow-lg w-100" style="object-fit: cover; height: 400px;">
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h3 class="mb-3">The Patio</h3>
+                    <p class="text-muted mb-4">Our signature multi-cuisine restaurant offers a mesmerizing view of the man-made lagoon. Indulge in an extraordinary culinary journey featuring local Indian delicacies, Asian fusion, and continental classics curated by our master chefs.</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fa-solid fa-check text-gold me-2"></i> All-Day Fine Dining</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-gold me-2"></i> Panoramic Lagoon Views</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-gold me-2"></i> Expansive Buffet & A La Carte</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row g-4 align-items-center mt-5 flex-lg-row-reverse">
+                <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0" data-aos="fade-left">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0098.jpg" alt="Tipsy Horse Bar" class="img-fluid rounded shadow-lg w-100" style="height: 400px; object-fit: cover;">
+                </div>
+                <div class="col-lg-6 pe-lg-5" data-aos="fade-right">
+                    <h3 class="mb-3">Tipsy Horse Bar & Lounge</h3>
+                    <p class="text-muted mb-4">Unwind in an ambiance of pure sophistication. The Tipsy Horse is Lonavala's premier destination for signature cocktails, premium spirits, and an extensive wine selection, all paired with gourmet bar bites.</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fa-solid fa-check text-gold me-2"></i> Signature Mixology</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-gold me-2"></i> Premium International Spirits</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-gold me-2"></i> Elegant Lounge Seating</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Sections -->
+    <section class="section-padding bg-eco-dark text-white" id="reviews" data-aos="fade-up">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Guest Experiences</h5>
+                <h2 class="mb-5 text-white">Moments Of Unmatched Joy</h2>
+            </div>
+            <div class="row g-5">
+                <!-- Google Reviews -->
+                <div class="col-lg-6">
+                    <div class="text-center mb-4">
+                        <h3 class="text-white mb-2"><i class="fa-brands fa-google text-danger me-2"></i>Google Reviews
+                        </h3>
+                        <p class="text-gold mb-0">4.1 Average Based on 254 Reviews</p>
+                    </div>
+
+                    <div id="googleReviews" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators mb-0" style="bottom: -30px;">
+                            <button type="button" data-bs-target="#googleReviews" data-bs-slide-to="0" class="active"
+                                aria-current="true"></button>
+                            <button type="button" data-bs-target="#googleReviews" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#googleReviews" data-bs-slide-to="2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <div class="review-card">
+                                    <div class="review-stars text-warning"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                                    <p class="review-text">"A cozy Hotel with lovley waterbody to relax."</p>
+                                    <p class="review-author mb-0">Dibya Prakash Singh</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="review-card">
+                                    <div class="review-stars text-warning"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                                    <p class="review-text">"Must visit place...food is good"</p>
+                                    <p class="review-author mb-0">Shweta Gavaskar</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="review-card">
+                                    <div class="review-stars text-warning"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                                    <p class="review-text">"Best place to visit with family....very good resort"</p>
+                                    <p class="review-author mb-0">Nitin Arora</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tripadvisor Reviews -->
+                <div class="col-lg-6">
+                    <div class="text-center mb-4">
+                        <h3 class="text-white mb-2"><i
+                                class="fa-solid fa-plane-departure text-success me-2"></i>Tripadvisor</h3>
+                        <p class="text-gold mb-0">5.0 Average Based on 254 Reviews</p>
+                    </div>
+
+                    <div id="tripadvisorReviews" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators mb-0" style="bottom: -30px;">
+                            <button type="button" data-bs-target="#tripadvisorReviews" data-bs-slide-to="0"
+                                class="active" aria-current="true"></button>
+                            <button type="button" data-bs-target="#tripadvisorReviews" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#tripadvisorReviews" data-bs-slide-to="2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <div class="review-card">
+                                    <div class="review-stars"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <p class="review-text">"Lagoona is fantastically located, rooms are great, the
+                                        Tungarli dam is a short climb away, food is great. Overall a wonderful
+                                        experience."</p>
+                                    <p class="review-author mb-0">Ajay M</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="review-card">
+                                    <div class="review-stars"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <p class="review-text">"Keep up the good work. The hospitality and the staff are
+                                        professional and take good care of ur concerns."</p>
+                                    <p class="review-author mb-0">Pratyush R</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="review-card">
+                                    <div class="review-stars"><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <p class="review-text">"Best service. thank you so much we enjoyed staying with the
+                                        lagoona resort. food was tasty and amazing"</p>
+                                    <p class="review-author mb-0">Hardik S</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weddings & Corporate Events Section -->
+    <section id="events" class="section-padding" data-aos="fade-up">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Memorable Occasions</h5>
+                <h2 class="mb-5 text-eco-dark">Where Moments Become Grand Memories</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="zoom-in-right">
+                    <div class="position-relative overflow-hidden rounded-3 shadow-lg luxury-card" style="height: 500px;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg" alt="Weddings at Lagoona" class="w-100 h-100" style="object-fit: cover;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-5" style="background: linear-gradient(to top, rgba(11, 76, 58, 0.9), transparent);">
+                            <h3 class="text-white mb-3">Dream Weddings</h3>
+                            <p class="text-white-50 mb-4">Transform your special day into an ethereal fairytale by our signature man-made lagoon. Our experts handle every detail from decor to culinary excellence.</p>
+                            <a href="#" class="btn btn-gold align-self-start">Plan Your Wedding</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="zoom-in-left">
+                    <div class="position-relative overflow-hidden rounded-3 shadow-lg luxury-card" style="height: 500px;">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2025/06/home_slider_03.jpg" alt="Corporate Events" class="w-100 h-100" style="object-fit: cover;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-5" style="background: linear-gradient(to top, rgba(11, 76, 58, 0.9), transparent);">
+                            <h3 class="text-white mb-3">Corporate Retreats</h3>
+                            <p class="text-white-50 mb-4">Focus and flourish in our state-of-the-art convention centers. Perfect for high-impact board meetings, grand conferences, and team-building retreats.</p>
+                            <a href="#" class="btn btn-gold align-self-start">Host An Event</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section (Swiper Carousel) -->
+    <section id="amenities" class="section-padding bg-light position-relative overflow-hidden">
+        <div class="container text-center mb-5">
+            <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Resort Facilities</h5>
+            <h2 class="mb-2 text-eco-dark">Dive Into Heart-Racing Adventures</h2>
+        </div>
+
+        <div class="container-fluid px-0 px-md-5">
+            <style>
+                .amenities-swiper { padding: 40px 0; }
+                .amenities-swiper .swiper-wrapper { align-items: center !important; }
+                .amenities-swiper .swiper-slide { 
+                    width: 280px; 
+                    height: 380px; 
+                    border-radius: 16px; 
+                    overflow: hidden; 
+                    box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+                }
+                @media (min-width: 768px) {
+                    .amenities-swiper .swiper-slide { width: 350px; height: 450px; }
+                }
+                .amenities-swiper .facility-card { width: 100%; height: 100%; }
+            </style>
+            <div class="swiper amenities-swiper py-2">
+                <div class="swiper-wrapper">
+                    <!-- Card 1 -->
+                    <div class="swiper-slide">
+                        <div class="facility-card position-relative w-100 h-100">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9264-1.jpg" alt="Adventure" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Thrilling Adventures</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="swiper-slide">
+                        <div class="facility-card position-relative w-100 h-100">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/09/4.jpg" alt="Boating" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Boating</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="swiper-slide">
+                        <div class="facility-card position-relative w-100 h-100">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/kids-play-area.jpg" alt="Kids Play Area" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Kids Play Area</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="swiper-slide">
+                        <div class="facility-card position-relative w-100 h-100">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/1-16.jpg" alt="Trekking" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Trekking</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="swiper-slide">
+                        <div class="facility-card position-relative w-100 h-100">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/fishing-1.jpg" alt="Fishing" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Fishing</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="swiper-slide">
+                        <div class="facility-card position-relative w-100 h-100">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/1-17.jpg" alt="Indoor Games" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Indoor Games</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 7 -->
+                    <div class="swiper-slide d-flex justify-content-center">
+                        <div class="facility-card shadow-lg" style="width: 100%; max-width: 340px; height: 100%; min-height: 420px; flex-grow: 1; border-radius: 16px; overflow: hidden; position: relative;">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0007.jpg" alt="Swimming Pool" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Swimming Pool</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 8 -->
+                    <div class="swiper-slide d-flex justify-content-center">
+                        <div class="facility-card shadow-lg" style="width: 100%; max-width: 340px; height: 420px; border-radius: 16px; overflow: hidden; position: relative;">
+                            <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/manmade_2_850x450-1.jpeg" alt="Man-made Lagoon" class="w-100 h-100" style="object-fit: cover;">
+                            <div class="facility-overlay position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                <h4 class="text-white mb-0 font-playfair">Man-made Lagoon</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination mt-4 position-relative bottom-auto w-100"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discover Lonavala Section -->
+    <section id="explore" class="section-padding" data-aos="fade-up">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Explore The Sahyadris</h5>
+                <h2 class="mb-5 text-eco-dark">Beyond The Lagoon: Lonavala Chronicles</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="card border-0 bg-transparent text-center">
+                        <div class="mb-4">
+                            <i class="fa-solid fa-mountain-sun fa-3x text-gold"></i>
+                        </div>
+                        <h4 class="text-eco-dark mb-3">Bhushi Dam</h4>
+                        <p class="text-muted">Just 5.6 km away. A grand masonry dam on the Indrayani River, offering the quintessential Lonavala waterfall experience.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card border-0 bg-transparent text-center">
+                        <div class="mb-4">
+                            <i class="fa-solid fa-cloud-sun fa-3x text-gold"></i>
+                        </div>
+                        <h4 class="text-eco-dark mb-3">Tiger Point</h4>
+                        <p class="text-muted">Witness a breathtaking sunset amidst the clouds at this iconic cliff-top viewpoint overlooking the valleys of Lonavala.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card border-0 bg-transparent text-center">
+                        <div class="mb-4">
+                            <i class="fa-solid fa-vihara fa-3x text-gold"></i>
+                        </div>
+                        <h4 class="text-eco-dark mb-3">Karla Caves</h4>
+                        <p class="text-muted">Explore ancient Buddhist rock-cut shrines dating back to the 2nd Century BC, boasting incredible architectural craftsmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="offers" class="section-padding bg-light text-eco-dark" data-aos="fade-up">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h5 class="text-gold mb-2 text-uppercase">Exclusive Offers</h5>
+                    <h2 class="text-eco-dark mb-0">Curated Experiences</h2>
+                </div>
+                <a href="packages.html" class="btn btn-gold d-none d-md-inline-block">View All Offers</a>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="group rounded">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg"
+                            alt="Romantic Escape Package" class="img-fluid w-100" style="height: 300px; object-fit: cover;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-4"
+                            style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); pointer-events: none;">
+                            <h4 class="text-white mb-1">Romantic Escape</h4>
+                            <p class="text-gold mb-0">Exclusive Setup</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <a href="package-details.html" class="d-block text-decoration-none group rounded position-relative h-100 w-100 overflow-hidden">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0004.jpg"
+                            alt="Book 3 Nights Pay 2 Package" class="img-fluid w-100" style="height: 300px; object-fit: cover;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-4"
+                            style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); pointer-events: none;">
+                            <h4 class="text-white mb-1">Book 3 Nights Pay 2</h4>
+                            <p class="text-gold mb-0">Free Night Stay</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <div class="group rounded">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/598B9261-scaled.jpg"
+                            alt="Sunday Adventure Picnic Package" class="img-fluid w-100" style="height: 300px; object-fit: cover;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-4"
+                            style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); pointer-events: none;">
+                            <h4 class="text-white mb-1">Sunday Picnic</h4>
+                            <p class="text-gold mb-0">Adventure & Thrill</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 d-md-none">
+                <a href="packages.html" class="btn btn-gold w-100">View All Offers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Grandeur Full-Screen Stacking Slider -->
+    <section id="gallery" class="sticky-gallery-wrapper position-relative bg-dark" style="z-index: 5;">
+        
+        <!-- Slide 1 -->
+        <div class="sticky-slide position-sticky w-100 d-flex flex-column justify-content-end" style="top: 0; height: 100vh; overflow: hidden; background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 1; max-width: 100%;">
+            <div class="slide-overlay w-100 p-5 d-flex flex-column justify-content-end" style="background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); height: 40vh;">
+                <div class="container text-center pb-5">
+                    <h5 class="text-gold mb-3 text-uppercase letter-spacing-1">Visual Grandeur</h5>
+                    <h2 class="display-3 text-white font-playfair fw-bold">The Grand Resort</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="sticky-slide position-sticky w-100 d-flex flex-column justify-content-end" style="top: 0; height: 100vh; overflow: hidden; background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/manmade_2_850x450-1.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 2; max-width: 100%;">
+            <div class="slide-overlay w-100 p-5 d-flex flex-column justify-content-end" style="background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); height: 40vh;">
+                <div class="container text-center pb-5">
+                    <h5 class="text-gold mb-3 text-uppercase letter-spacing-1">Tranquility Found</h5>
+                    <h2 class="display-3 text-white font-playfair fw-bold">The Signature Lagoon</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="sticky-slide position-sticky w-100 d-flex flex-column justify-content-end" style="top: 0; height: 100vh; overflow: hidden; background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2023/08/Lagoona-Compressed-1_page-0007.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; width: 100%; z-index: 3;">
+            <div class="slide-overlay w-100 p-5 d-flex flex-column justify-content-end" style="background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); height: 40vh;">
+                <div class="container text-center pb-5">
+                    <h5 class="text-gold mb-3 text-uppercase letter-spacing-1">Bask In The Sun</h5>
+                    <h2 class="display-3 text-white font-playfair fw-bold">Azure Infinity Pool</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="sticky-slide position-sticky w-100 d-flex flex-column justify-content-end" style="top: 0; height: 100vh; overflow: hidden; background-image: url('https://www.thelagoonaresort.com/wp-content/uploads/2025/06/home_slider_03.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 4; max-width: 100%;">
+            <div class="slide-overlay w-100 p-5 d-flex flex-column justify-content-end" style="background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); height: 40vh;">
+                <div class="container text-center pb-5">
+                    <h5 class="text-gold mb-3 text-uppercase letter-spacing-1">Unforgettable Evenings</h5>
+                    <h2 class="display-3 text-white font-playfair fw-bold">Moments to Cherish</h2>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="section-padding bg-light text-eco-dark" data-aos="fade-up">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Get In Touch</h5>
+                <h2 class="display-5 fw-bold font-playfair mb-4">We'd Love To Hear From You</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">Have a question or want to book your stay? Drop us a message and our team will get back to you shortly.</p>
+            </div>
+            
+            <div class="row g-5 bg-white p-4 p-md-5 rounded-4 shadow-sm align-items-stretch" style="border: 1px solid rgba(0,0,0,0.05);">
+                <!-- Contact Form -->
+                <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-right" data-aos-delay="100">
+                    <h3 class="font-playfair mb-4 fw-bold">Send a Message</h3>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-light border-0" id="name" placeholder="Your Name" style="border-radius: 8px;">
+                                    <label for="name" class="text-muted">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control bg-light border-0" id="email" placeholder="Your Email" style="border-radius: 8px;">
+                                    <label for="email" class="text-muted">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-light border-0" id="subject" placeholder="Subject" style="border-radius: 8px;">
+                                    <label for="subject" class="text-muted">Subject</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control bg-light border-0" placeholder="Leave a message here" id="message" style="height: 150px; border-radius: 8px;"></textarea>
+                                    <label for="message" class="text-muted">Message</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button class="btn btn-gold w-100 py-3 fw-bold text-uppercase letter-spacing-1" style="border-radius: 8px;" type="submit">Submit Request <i class="fa-solid fa-paper-plane ms-2"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Map -->
+                <div class="col-lg-6 mt-5 mt-lg-0" data-aos="fade-left" data-aos-delay="200">
+                    <div class="map-container overflow-hidden h-100 w-100 position-relative" style="min-height: 450px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                        <iframe src="https://maps.google.com/maps?q=The+Lagoona+Resort,+Lonavala&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0; position:absolute; top:0; left:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Masonry Feed -->
+    <section class="py-5 bg-white">
+        <div class="container-fluid px-0">
+            <div class="text-center mb-4">
+                <h5 class="text-gold mb-2 text-uppercase letter-spacing-1">Social Wall</h5>
+                <h2 class="mb-0 text-eco-dark font-playfair fw-bold">Follow @TheLagoonaResort</h2>
+            </div>
+            <div class="row g-0">
+                <!-- Insta Item 1 -->
+                <div class="col-6 col-md-4 col-lg-2 position-relative overflow-hidden insta-box">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9264-1.jpg" class="w-100 h-100 img-fluid" style="object-fit: cover; aspect-ratio: 1/1;" alt="Insta">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center insta-overlay" style="background: rgba(5, 42, 31, 0.85); opacity: 0; transition: all 0.3s ease;">
+                        <i class="fa-brands fa-instagram fs-1 text-gold mb-2"></i>
+                        <span class="text-white fw-bold"><i class="fa-solid fa-heart text-danger"></i> 2.4k</span>
+                    </div>
+                </div>
+                <!-- Insta Item 2 -->
+                <div class="col-6 col-md-4 col-lg-2 position-relative overflow-hidden insta-box">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2025/06/home_slider_03.jpg" class="w-100 h-100 img-fluid" style="object-fit: cover; aspect-ratio: 1/1;" alt="Insta">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center insta-overlay" style="background: rgba(5, 42, 31, 0.85); opacity: 0; transition: all 0.3s ease;">
+                        <i class="fa-brands fa-instagram fs-1 text-gold mb-2"></i>
+                        <span class="text-white fw-bold"><i class="fa-solid fa-heart text-danger"></i> 1.8k</span>
+                    </div>
+                </div>
+                <!-- Insta Item 3 -->
+                <div class="col-6 col-md-4 col-lg-2 position-relative overflow-hidden insta-box">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/manmade_2_850x450-1.jpeg" class="w-100 h-100 img-fluid" style="object-fit: cover; aspect-ratio: 1/1;" alt="Insta">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center insta-overlay" style="background: rgba(5, 42, 31, 0.85); opacity: 0; transition: all 0.3s ease;">
+                        <i class="fa-brands fa-instagram fs-1 text-gold mb-2"></i>
+                        <span class="text-white fw-bold"><i class="fa-solid fa-heart text-danger"></i> 3.1k</span>
+                    </div>
+                </div>
+                <!-- Insta Item 4 -->
+                <div class="col-6 col-md-4 col-lg-2 position-relative overflow-hidden insta-box">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/1-16.jpg" class="w-100 h-100 img-fluid" style="object-fit: cover; aspect-ratio: 1/1;" alt="Insta">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center insta-overlay" style="background: rgba(5, 42, 31, 0.85); opacity: 0; transition: all 0.3s ease;">
+                        <i class="fa-brands fa-instagram fs-1 text-gold mb-2"></i>
+                        <span class="text-white fw-bold"><i class="fa-solid fa-heart text-danger"></i> 956</span>
+                    </div>
+                </div>
+                <!-- Insta Item 5 -->
+                <div class="col-6 col-md-4 col-lg-2 position-relative overflow-hidden insta-box">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/09/4.jpg" class="w-100 h-100 img-fluid" style="object-fit: cover; aspect-ratio: 1/1;" alt="Insta">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center insta-overlay" style="background: rgba(5, 42, 31, 0.85); opacity: 0; transition: all 0.3s ease;">
+                        <i class="fa-brands fa-instagram fs-1 text-gold mb-2"></i>
+                        <span class="text-white fw-bold"><i class="fa-solid fa-heart text-danger"></i> 4.5k</span>
+                    </div>
+                </div>
+                <!-- Insta Item 6 -->
+                <div class="col-6 col-md-4 col-lg-2 position-relative overflow-hidden insta-box">
+                    <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/10/598B9616-1-scaled-1.jpg" class="w-100 h-100 img-fluid" style="object-fit: cover; aspect-ratio: 1/1;" alt="Insta">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center insta-overlay" style="background: rgba(5, 42, 31, 0.85); opacity: 0; transition: all 0.3s ease;">
+                        <i class="fa-brands fa-instagram fs-1 text-gold mb-2"></i>
+                        <span class="text-white fw-bold"><i class="fa-solid fa-heart text-danger"></i> 1.2k</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-outline-gold px-4 py-2 fw-bold text-uppercase letter-spacing-1 rounded-pill" style="font-size: 0.85rem;">View Complete Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer position-relative" style="z-index: 10;">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html" class="d-block mb-4">
+                        <img loading="lazy" src="https://www.thelagoonaresort.com/wp-content/uploads/2023/08/logo.png"
+                            alt="Lagoona Resort Logo" height="70">
+                    </a>
+                    <p class="mb-4">India's first eco-friendly resort offering a perfect blend of modern luxury and
+                        nature's tranquility.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/+919607019266" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#rooms">Rooms</a></li>
+                        <li><a href="packages.html">Special Packages</a></li>
+                        <li><a href="#amenities">Facilities</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4>Distances</h4>
+                    <ul class="text-white-50">
+                        <li>Lonavala Railway Station: 4 km</li>
+                        <li>Bhushi Dam: 5.6 km</li>
+                        <li>Karjat Railway Station: 17.8 km</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info list-unstyled">
+                        <li class="d-flex mb-3">
+                            <i class="fa-solid fa-location-dot mt-1 me-3 text-gold"></i>
+                            <span>No.55, Tungarli, Lonavala - 410 403 Pune Dist.</span>
+                        </li>
+                        <li class="d-flex mb-3">
+                            <i class="fa-solid fa-phone mt-1 me-3 text-gold"></i>
+                            <span>9607019266 / 9607019233</span>
+                        </li>
+                        <li class="d-flex">
+                            <i class="fa-solid fa-envelope mt-1 me-3 text-gold"></i>
+                            <span>rso@thelagoonaresort.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row footer-bottom mt-5">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 The Lagoona Resort. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <p class="mb-0">Designed elegantly for WordPress</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#top" class="scroll-top" id="scrollTopBtn">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/+919607019266" target="_blank" class="float-wa">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        // Animated Number Counter Logic (Triggers every time it scrolls into view)
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.counter-number');
+            const speed = 100; // The lower the slower
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5 // Trigger when 50% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    
+                    if (entry.isIntersecting) {
+                        // Reset to 0 when about to animate
+                        let count = 0;
+                        counter.innerText = '0';
+                        
+                        const updateCount = () => {
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                count += inc;
+                                counter.innerText = Math.ceil(count);
+                                setTimeout(updateCount, 15);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        
+                        updateCount();
+                    } else {
+                        // Reset to 0 when out of view so it's ready to animate again
+                        counter.innerText = '0';
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+
+        // Navbar Scrolled Effect and Scroll to Top Button
+        window.addEventListener('scroll', function () {
+            // Navbar
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+
+            // Scroll to Top Button Visibility
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        /* --- Bawaal Scripts --- */
+        
+        // 1. Custom Cursor Logic
+        const cursorDot = document.querySelector("[data-cursor-dot]");
+        const cursorOutline = document.querySelector("[data-cursor-outline]");
+        
+        window.addEventListener("mousemove", function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            // Subtle trailing effect using animation
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add magnetic hover effect on interactables
+        const interactables = document.querySelectorAll("a, button, .btn");
+        interactables.forEach(el => {
+            el.addEventListener("mouseenter", () => {
+                cursorOutline.style.width = "60px";
+                cursorOutline.style.height = "60px";
+                cursorOutline.style.backgroundColor = "rgba(241, 154, 44, 0.1)";
+            });
+            el.addEventListener("mouseleave", () => {
+                cursorOutline.style.width = "36px";
+                cursorOutline.style.height = "36px";
+                cursorOutline.style.backgroundColor = "transparent";
+            });
+        });
+
+        // 2. Preloader Logic, Weather Fetch, and Audio Intro
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('fade-out'); // Adds the translateY class
+                document.body.style.overflow = 'auto'; // Re-enable scroll
+                
+                // Slide in Weather & Audio Widget after load
+                setTimeout(() => {
+                    document.getElementById('weather-widget').style.transform = 'translateY(0)';
+                    document.getElementById('weather-widget').style.opacity = '1';
+                    document.getElementById('audio-toggle').style.transform = 'translateY(0)';
+                    document.getElementById('audio-toggle').style.opacity = '1';
+                }, 800);
+            }, 2500); // 2.5 second loading anticipation
+
+            // Fetch Live Weather for Lonavala
+            fetch('https://wttr.in/Lonavala?format=j1')
+                .then(response => response.json())
+                .then(data => {
+                    const temp = data.current_condition[0].temp_C;
+                    document.getElementById('weather-temp').innerText = `${temp}°C`;
+                    // Icon logic based on description
+                    const desc = data.current_condition[0].weatherDesc[0].value.toLowerCase();
+                    const icon = document.getElementById('weather-icon');
+                    if (desc.includes('sun') || desc.includes('clear')) { icon.className = "fa-solid fa-sun fs-2 text-gold me-3"; }
+                    else if (desc.includes('cloud')) { icon.className = "fa-solid fa-cloud-sun fs-2 text-gold me-3"; }
+                    else if (desc.includes('rain') || desc.includes('shower')) { icon.className = "fa-solid fa-cloud-rain fs-2 text-info me-3"; }
+                    else if (desc.includes('thunder') || desc.includes('storm')) { icon.className = "fa-solid fa-cloud-bolt fs-2 text-warning me-3"; }
+                })
+                .catch(err => console.log('Weather fetch failed', err));
+        });
+
+        // 3. Audio Toggle Logic
+        const audioBtn = document.getElementById('audio-toggle');
+        const audioIcon = document.getElementById('audio-icon');
+        const ambientAudio = document.getElementById('ambient-audio');
+        let isAudioPlaying = false;
+
+        audioBtn.addEventListener('click', () => {
+            if (isAudioPlaying) {
+                ambientAudio.pause();
+                audioIcon.classList.remove('fa-volume-high');
+                audioIcon.classList.add('fa-volume-xmark');
+            } else {
+                ambientAudio.play();
+                audioIcon.classList.remove('fa-volume-xmark');
+                audioIcon.classList.add('fa-volume-high');
+            }
+            isAudioPlaying = !isAudioPlaying;
+        });
+
+        // Pause audio strictly when hero section is out of view
+        const heroSection = document.getElementById('home');
+        if (heroSection) {
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting && isAudioPlaying) {
+                        ambientAudio.pause();
+                        audioIcon.classList.remove('fa-volume-high');
+                        audioIcon.classList.add('fa-volume-xmark');
+                        isAudioPlaying = false;
+                    }
+                });
+            }, { threshold: 0.1 });
+            heroObserver.observe(heroSection);
+        }
+    </script>
+    
+    <!-- GSAP for Advanced Scroll Parallax -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        /* --- Simple Button Hover Scaling --- */
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.style.transition = 'all 0.3s ease';
+            btn.addEventListener('mouseenter', () => btn.style.transform = 'scale(1.08)');
+            btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+        });
+
+        /* --- GSAP Parallax Execution --- */
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Simple floating elements parallax
+        gsap.utils.toArray('.card, .tilt-element').forEach((el, i) => {
+            gsap.fromTo(el, 
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%", // Triggers slightly before element comes into view
+                        toggleActions: "play reverse play reverse"
+                    }
+                }
+            );
+        });
+    </script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Swiper Initialization - 3D Coverflow Effect
+        const amenitiesSwiper = new Swiper('.amenities-swiper', {
+            effect: 'coverflow',
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true,
+            coverflowEffect: {
+                rotate: 20,
+                stretch: 0,
+                depth: 250,
+                modifier: 1,
+                slideShadows: true,
+            },
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            breakpoints: {
+                576: { slidesPerView: 1.5 },
+                992: { slidesPerView: 2.5 },
+                1400: { slidesPerView: 3 }
+            }
+        });
+
+        // 3. Vanilla Tilt JS for 3D Cards
+        VanillaTilt.init(document.querySelectorAll(".card, .room-slider .card, .facility-card"), {
+            max: 5,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    </script>
+</body>
+
+</html>
